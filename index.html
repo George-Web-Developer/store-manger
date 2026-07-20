@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Store Manager Inventory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap site-header-inner">
+      <p class="brand">Store Manager</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <div id="live-region" class="sr-only" role="status" aria-live="polite"></div>
+
+
+    <section class="card" aria-labelledby="add-product-heading">
+      <h2 id="add-product-heading">Add a product</h2>
+
+      <form id="product-form" novalidate>
+        <div class="field-grid">
+
+          <div class="field">
+            <label for="name">Product name</label>
+            <input type="text" id="name" name="name" autocomplete="off" maxlength="80" required />
+            <p class="field-error" id="error-name" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="price">Price</label>
+            <input type="number" id="price" name="price" min="0" step="0.01" inputmode="decimal" required />
+            <p class="field-error" id="error-price" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="quantity">Quantity</label>
+            <input type="number" id="quantity" name="quantity" min="0" step="1" inputmode="numeric" required />
+            <p class="field-error" id="error-quantity" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="category">Category</label>
+            <input type="text" id="category" name="category" list="category-list" placeholder="e.g. Beverages" />
+            <datalist id="category-list"></datalist>
+          </div>
+
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Add product</button>
+          <p class="form-hint">Name is required. Price and quantity must be 0 or greater.</p>
+        </div>
+      </form>
+    </section>
+
+    <section class="toolbar card" aria-label="Search and filter inventory">
+      <div class="field field-search">
+        <label for="search">Search by name or category</label>
+        <input type="search" id="search" placeholder="Search products" />
+      </div>
+
+      <div class="field">
+        <label for="category-filter">Filter by category</label>
+        <select id="category-filter">
+          <option value="">All categories</option>
+        </select>
+      </div>
+
+      <div class="field field-clear">
+        <span class="field-spacer" aria-hidden="true"></span>
+        <button type="button" id="clear-all-btn" class="btn btn-danger-outline">Clear all</button>
+      </div>
+    </section>
+
+    <section class="card table-card" aria-labelledby="inventory-heading">
+      <h2 id="inventory-heading">Inventory</h2>
+
+      <div class="table-scroll">
+        <table>
+          <caption class="sr-only">List of products with price, quantity, and stock value. Each row can be edited or deleted.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Category</th>
+              <th scope="col" class="numeric">Price</th>
+              <th scope="col" class="numeric">Qty</th>
+              <th scope="col" class="numeric">Subtotal</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="product-table-body">
+            
+          </tbody>
+        </table>
+      </div>
+
+      <p id="empty-state" class="empty-state" hidden>
+        No products match your search yet. Try clearing the search or filter, or add a new product above.
+      </p>
+    </section>
+
+  </main>
+
+  <script type="module" src="app.js"></script>
+  <script type="module" src="config.js"></script>
+  <script type="module" src="events.js"></script>
+  <script type="module" src="model.js"></script>
+  <script type="module" src="render.js"></script>
+  <script type="module" src="seed.js"></script>
+  <script type="module" src="storage.js"></script>
+</body>
+</html>
